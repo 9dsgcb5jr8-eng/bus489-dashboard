@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автобус 489 — АТС</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;background:#101a2b;color:white;
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;flex-direction:column;gap:12px
+}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:30px;margin:0}
+small{color:#a9bad0}
+#clock{font-size:28px}
+main{
+ display:grid;grid-template-columns:1.4fr 1fr;
+ gap:12px;flex:1;min-height:0
+}
+section{
+ background:#192840;border:1px solid #30445f;
+ border-radius:14px;overflow:hidden;
+ display:flex;flex-direction:column;min-height:0
+}
+h2{font-size:20px;padding:12px;margin:0}
+iframe{width:100%;height:100%;border:0;flex:1;background:white}
+a{color:#70c6ff;padding:10px;text-decoration:none}
+footer{color:#a9bad0;font-size:12px}
+@media(max-width:800px){
+ body{height:auto;min-height:100vh}
+ main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ section{min-height:350px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <h1>🚌 АВТОБУС 489</h1>
+  <small>ВИДНОЕ · АТС → МЕТРО КАНТЕМИРОВСКАЯ</small>
+ </div>
+ <div id="clock"></div>
+</header>
+
+<main>
+ <section>
+  <h2>📍 Движение автобусов</h2>
+  <iframe
+   src="https://kudikina.ru/vidno/bus/489/map"
+   title="Карта автобуса 489">
+  </iframe>
+  <a href="https://kudikina.ru/vidno/bus/489/map"
+     target="_blank">Открыть карту отдельно ↗</a>
+ </section>
+
+ <section>
+  <h2>🕒 Расписание автобуса 489</h2>
+  <iframe
+   src="https://kudikina.ru/vidno/bus/489/A"
+   title="Расписание автобуса 489">
+  </iframe>
+  <a href="https://kudikina.ru/vidno/bus/489/A"
+     target="_blank">Открыть расписание отдельно ↗</a>
+ </section>
+</main>
+
+<footer>
+ Источник данных: Kudikina · Автобус 489
+</footer>
+
+<script>
+function updateClock(){
+ document.getElementById('clock').textContent =
+ new Date().toLocaleTimeString('ru-RU',{
+  hour:'2-digit',minute:'2-digit'
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
+</body>
+</html>
